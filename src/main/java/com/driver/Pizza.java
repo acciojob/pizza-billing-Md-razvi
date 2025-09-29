@@ -6,20 +6,16 @@ public class Pizza {
     private boolean isToppingsAdded;
     private boolean isTakeawayAdded;
     private boolean isBillGenerated;
-    private int toppingPrice=0;
-    private int basePrice=0;
-    private int isCheeseTopping=0;
-    private int PaperBag=0;
-
     private int price;
+    private int basePrice=0;
+    private int toppingPrice;
     private Boolean isVeg;
     private String bill;
 
     public Pizza(Boolean isVeg){
         this.isVeg = isVeg;
-        // your code goes here
-        this.price=isVeg?300:400;
-        this.basePrice+=this.price;
+        this.basePrice = isVeg ? 300 : 400; // Set base price correctly
+        this.price = this.basePrice;
     }
 
     public int getPrice(){
@@ -29,8 +25,7 @@ public class Pizza {
     public void addExtraCheese(){
         // your code goes here
         if(!this.isCheeseAdded){
-            this.isCheeseTopping=80;
-            this.price+=this.isCheeseTopping;
+            this.price+=80;
             isCheeseAdded=true;
         }
 
@@ -50,8 +45,7 @@ public class Pizza {
     public void addTakeaway(){
         // your code goes here
         if(!this.isTakeawayAdded){
-            this.PaperBag=20;
-            this.price+=this.PaperBag;
+            this.price+=20;
             this.isTakeawayAdded=true;
         }
     }
@@ -61,12 +55,19 @@ public class Pizza {
         StringBuilder ss=new StringBuilder();
         if(!this.isBillGenerated){
             ss.append("Base Price Of The Pizza: ").append(this.basePrice).append("\n");
-            ss.append("Extra Cheese Added: ").append(this.isCheeseTopping).append("\n");
-            ss.append("Extra Toppings Added: ").append(this.toppingPrice).append("\n");
-            ss.append("Paperbag Added: ").append(this.PaperBag).append("\n");
+            if(this.isCheeseAdded) {
+                ss.append("Extra Cheese Added: ").append(80).append("\n");
+            }
+            if(this.isToppingsAdded) {
+                ss.append("Extra Toppings Added: ").append(this.toppingPrice).append("\n");
+            }
+            if(this.isTakeawayAdded) {
+                ss.append("Paperbag Added: ").append(20).append("\n");
+            }
             ss.append("Total Price: ").append(this.getPrice());
+            this.isBillGenerated=true;
+            this.bill=ss.toString();
         }
-        this.bill=ss.toString();
         return this.bill;
     }
 }
